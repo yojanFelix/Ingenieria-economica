@@ -55,16 +55,6 @@ return(
         />
         </label>
 
-        <label>
-        Tasa de interes: 
-        <input 
-            type="number"
-            className="short-input"
-            value={tasa}
-            onChange={(e) => setTasa(e.target.value)}
-        />
-        </label>
-
         <button type="button" onClick={flujosefect} className="btn">
         Generar flujos
         </button>

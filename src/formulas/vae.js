@@ -1,14 +1,27 @@
-import { calcularVPN} from "./vpn"; 
+import { calcularVPN } from "./vpn";
 import { getDatos } from "../flujos";
 
-export function calcularVAE(){
-    const {inversion, flujos, tasa} = getDatos();
-    const n = flujos.length;
+export function calcularVAE() {
+  const { inversion, flujos, tasa } = getDatos();
 
-    const vpn = calcularVPN();
+  const inv = parseFloat(inversion);
+  const i = parseFloat(tasa) / 100;
+  const n = flujos.length;
 
-    const i = tasa / 100;
+  if (isNaN(inv) || isNaN(i) || !Array.isArray(flujos) || n === 0) {
+    console.error("Error: datos inválidos para calcular el VAE");
+    return 0;
+  }
 
-    const vae = (vpn * i) / (1 - (1 / Math.pow(1 + i, n)))
-    return Number(vae.toFixed(2));
+  const vpn = calcularVPN();
+
+  const denominador = 1 - Math.pow(1 + i, -n);
+  if (denominador === 0) {
+    console.error("❌ Error: tasa o n inválidos");
+    return 0;
+  }
+
+  const vae = (vpn * i) / denominador;
+
+  return Number(vae.toFixed(2));
 }

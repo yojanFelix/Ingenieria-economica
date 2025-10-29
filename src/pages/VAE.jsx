@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "../App.css";
 import { setDatos } from "../flujos";
 import { calcularVAE } from "../formulas/vae";
+import {calcularVPN} from "../formulas/vpn";
 function VPN() {
     const [inversion, setInversion] = useState("");
     const [anos, setAnos] = useState(0);
@@ -29,9 +30,8 @@ const refreshflujo = (index, valor) => {
     currency: 'MXN',
 });
     const vae = calcularVAE();
-
     const vaeformat = formato.format(vae);
-    setResultado(`El VAE es de: ${vaeformat} `)
+    setResultado(`El VAE es de: ${vaeformat}`)
 }
 return(
     <div className="App">
